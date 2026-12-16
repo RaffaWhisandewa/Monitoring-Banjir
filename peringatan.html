@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peringatan | Pemantau Banjir Desa Sukamaju</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inti.css">
+  <link rel="stylesheet" href="peringatan.css">
+</head>
+<body data-halaman="peringatan">
+  <header id="kepala" class="kepala"></header>
+
+  <main class="halaman peringatan">
+    <div class="kolom-admin">
+      <h1>Peringatan</h1>
+      <p class="pengantar">Sensor hanya membuat draf. Pesan baru sampai ke warga setelah admin terverifikasi memeriksa angkanya dan menekan kirim.</p>
+      <div id="area-admin"></div>
+    </div>
+
+    <aside class="kolom-grup" aria-labelledby="h-grup">
+      <h2 id="h-grup">Yang dilihat warga di grup</h2>
+      <div class="ponsel">
+        <div class="grup-kepala">
+          <strong>Grup warga Sukamaju</strong>
+          <span>Hanya admin terverifikasi yang boleh mengirim peringatan</span>
+        </div>
+        <div class="grup-isi" id="grup-isi" tabindex="0" aria-label="Isi percakapan grup warga"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="kaki" class="kaki"></footer>
+
+  <script src="inti.js"></script>
+  <script src="peringatan.js"></script>
+</body>
+</html>

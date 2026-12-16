@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulasi | Pemantau Banjir Desa Sukamaju</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inti.css">
+  <link rel="stylesheet" href="simulasi.css">
+</head>
+<body data-halaman="simulasi">
+  <header id="kepala" class="kepala"></header>
+
+  <main class="halaman simulasi">
+    <div class="kolom-kendali">
+      <h1>Simulasi banjir</h1>
+      <p class="pengantar">Pilih skenario, lalu jalankan. Beranda, Peringatan, dan Riwayat memakai data yang sama, jadi saat demo kamu bisa berpindah halaman tanpa mengulang.</p>
+
+      <fieldset class="skenario-daftar">
+        <legend>Skenario</legend>
+        <div id="daftar-skenario"></div>
+      </fieldset>
+
+      <div class="transport">
+        <button type="button" class="tombol tombol-utama" id="t-main">Jalankan</button>
+        <button type="button" class="tombol" id="t-ulang">Ulang dari awal</button>
+        <div class="kecepatan" role="group" aria-label="Kecepatan simulasi">
+          <button type="button" class="tombol tombol-kecil" data-k="1" aria-pressed="true">1x</button>
+          <button type="button" class="tombol tombol-kecil" data-k="2" aria-pressed="false">2x</button>
+          <button type="button" class="tombol tombol-kecil" data-k="5" aria-pressed="false">5x</button>
+        </div>
+      </div>
+      <p class="catatan" id="t-info">Pada 1x, satu detik nyata sama dengan satu menit simulasi, jadi satu skenario berjalan sekitar dua menit.</p>
+
+      <div class="garis-waktu">
+        <label for="garis" class="garis-judul">Garis waktu: <b id="t-jam">19:30</b> <span id="t-menit">(menit ke-0 dari 120)</span></label>
+        <div class="garis-bungkus">
+          <input type="range" id="garis" min="0" max="120" step="1" value="0">
+          <div class="penanda-ambang" id="penanda" aria-hidden="true"></div>
+        </div>
+        <p class="catatan">Geser untuk lompat ke waktu tertentu. Tanda di bawah garis menunjukkan kapan tiap status pertama kali tercapai pada skenario ini.</p>
+      </div>
+    </div>
+
+    <div class="kolom-data">
+      <section class="bagian" aria-labelledby="h-alur">
+        <h2 id="h-alur">Perjalanan satu peringatan</h2>
+        <ol class="alur" id="alur"></ol>
+      </section>
+
+      <section class="bagian" aria-labelledby="h-mqtt">
+        <h2 id="h-mqtt">Pesan sensor (MQTT)</h2>
+        <ol class="mqtt" id="mqtt" aria-live="off"></ol>
+        <p class="catatan">Isi pesan yang akan dikirim ESP32 ke broker. Di prototipe ini, pesan dibuat oleh simulator di browser.</p>
+      </section>
+    </div>
+
+    <section class="dasar bagian" aria-labelledby="h-dasar">
+      <h2 id="h-dasar">Dasar angka simulasi</h2>
+      <div class="dasar-grid">
+        <div>
+          <h3>Data dari kasus</h3>
+          <ul>
+            <li>Gang tergenang 50–80 cm setiap hujan deras.</li>
+            <li>Saluran samping selebar 40 cm, tertutup sampah.</li>
+            <li>Tanggul sungai masih utuh, tidak jebol.</li>
+            <li>Pesan palsu di grup WhatsApp membuat 200 warga mengungsi malam hari, termasuk keluarga pekerja asing yang tidak memahami pesan berbahasa Jawa.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Asumsi yang kami tambahkan</h3>
+          <ul>
+            <li>Ambang gang: Waspada 20 cm, Siaga 50 cm, Awas 80 cm.</li>
+            <li>Ambang sungai diukur dari puncak tanggul: Waspada 100 cm, Siaga 60 cm, Awas 30 cm.</li>
+            <li>Tinggi puncak tanggul 300 cm dan jam mulai 19.30 adalah angka rekaan.</li>
+            <li>Skenario ketiga bukan bagian kasus; dipakai untuk melatih status Awas.</li>
+            <li>Ambang nyata harus ditetapkan bersama Teknik Sipil dan pengelola sungai.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kaki" class="kaki"></footer>
+
+  <script src="inti.js"></script>
+  <script src="simulasi.js"></script>
+</body>
+</html>

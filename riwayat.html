@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riwayat | Pemantau Banjir Desa Sukamaju</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inti.css">
+  <link rel="stylesheet" href="riwayat.css">
+</head>
+<body data-halaman="riwayat">
+  <header id="kepala" class="kepala"></header>
+
+  <main class="halaman riwayat">
+    <div class="judul-blok">
+      <h1>Riwayat</h1>
+      <p class="pengantar">Catatan otomatis semua kejadian: status berubah, draf dibuat, pesan dikirim atau ditolak. Setiap pesan yang sampai ke warga tercatat siapa yang memverifikasinya.</p>
+    </div>
+
+    <section class="ringkasan" aria-label="Ringkasan">
+      <dl id="angka-ringkas" class="angka-ringkas"></dl>
+    </section>
+
+    <section class="bagian" aria-labelledby="h-log">
+      <h2 id="h-log">Catatan kejadian</h2>
+      <div class="alat">
+        <div class="saring" role="group" aria-label="Saring jenis kejadian" id="saring"></div>
+        <div class="alat-aksi">
+          <button type="button" class="tombol tombol-kecil" id="unduh">Unduh CSV</button>
+          <button type="button" class="tombol tombol-kecil tombol-bahaya" id="hapus">Hapus riwayat</button>
+        </div>
+      </div>
+      <div class="tabel-bungkus">
+        <table class="tabel" id="tabel-log">
+          <thead><tr><th>Jam simulasi</th><th>Kejadian</th><th>Status</th><th>Rincian</th><th>Gang</th><th>Sungai</th><th>Admin</th></tr></thead>
+          <tbody id="tb-log"></tbody>
+        </table>
+      </div>
+      <p class="kosong-log" id="kosong-log"></p>
+    </section>
+
+    <section class="bagian" aria-labelledby="h-indikator">
+      <h2 id="h-indikator">Indikator keberhasilan</h2>
+      <p class="catatan">Target adalah usulan kelompok dan boleh diubah. Hasil dihitung dari riwayat simulasi ini, bukan dari kejadian nyata.</p>
+      <div class="tabel-bungkus">
+        <table class="tabel">
+          <thead><tr><th>Indikator</th><th>Target</th><th>Hasil simulasi</th><th>Keterangan</th></tr></thead>
+          <tbody id="tb-indikator"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kaki" class="kaki"></footer>
+
+  <script src="inti.js"></script>
+  <script src="riwayat.js"></script>
+</body>
+</html>

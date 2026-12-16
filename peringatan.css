@@ -1,0 +1,64 @@
+/* peringatan.css */
+
+.peringatan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 44px 56px;
+  align-items: start;
+}
+.kolom-admin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
+
+/* ---------- Masuk ---------- */
+.masuk { max-width: 460px; padding: 22px 24px 24px; display: grid; gap: 14px; }
+.masuk h2 { font-size: 1.5rem; }
+.masuk form { display: grid; gap: 14px; }
+.masuk .galat { color: var(--awas); font-weight: 600; min-height: 1.4em; }
+.menunggu-info { font-weight: 600; }
+
+/* ---------- Konsol admin ---------- */
+.konsol { display: grid; gap: 22px; }
+.konsol-kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--garis); padding-bottom: 12px; }
+.konsol h2 .jumlah { font-weight: 600; color: var(--tinta-2); }
+.kosong-antrean { max-width: 56ch; color: var(--tinta-2); padding: 16px 0 4px; }
+
+#antrean { display: grid; gap: 22px; }
+.draf { background: var(--putih); border: 1px solid var(--garis); border-left: 6px solid var(--lv); padding: 18px 20px 20px; display: grid; gap: 14px; }
+.draf header { display: grid; gap: 6px; justify-items: start; }
+.draf header h3 { font-size: 1.35rem; }
+.draf-data { color: var(--tinta-2); font-size: 0.92rem; }
+.dua-bahasa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.dua-bahasa textarea { min-height: 9.5em; font-size: 0.95rem; overflow: hidden; resize: none; }
+.cek { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; cursor: pointer; }
+.cek input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--tinta); flex: none; }
+.aksi { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.manual { border-top: 2px solid var(--tinta); padding-top: 16px; display: grid; gap: 12px; max-width: 520px; }
+
+/* ---------- Grup warga ---------- */
+.kolom-grup { position: sticky; top: 92px; display: grid; gap: 14px; }
+.ponsel { background: var(--putih); border: 1px solid var(--garis-tebal); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; max-height: calc(100vh - 170px); min-height: 460px; box-shadow: 0 10px 28px rgba(15, 35, 71, 0.1); }
+.grup-kepala { background: var(--tinta); color: #fff; padding: 14px 18px; display: grid; gap: 2px; }
+.grup-kepala span { font-size: 0.82rem; color: #bcd0ea; }
+.grup-isi { padding: 16px 14px 18px; overflow-y: auto; display: grid; gap: 12px; align-content: start; background: #e6edf1; }
+
+.gelembung { background: var(--putih); padding: 10px 14px 10px; border-radius: 4px 14px 14px 14px; max-width: 94%; display: grid; gap: 6px; box-shadow: 0 1px 0 var(--garis); }
+.gelembung .pengirim { font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 6px; }
+.gelembung .pengirim svg { width: 16px; height: 16px; color: var(--aman); flex: none; }
+.gelembung p { font-size: 0.95rem; line-height: 1.5; }
+.gelembung .teks-en { border-top: 1px dashed var(--garis-tebal); padding-top: 7px; color: var(--tinta-2); }
+.gelembung .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--tinta-2); }
+.gelembung .salin { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; border: 0; color: var(--air); cursor: pointer; padding: 6px 4px; min-height: 32px; }
+.gelembung.resmi { border-left: 4px solid var(--lv); }
+.gelembung.hoaks { background: #f3f3f3; border: 1px dashed var(--garis-tebal); box-shadow: none; }
+.gelembung.hoaks .pengirim { color: var(--tinta-2); }
+.gelembung.hoaks .ciri { font-size: 0.82rem; color: var(--awas); font-weight: 600; }
+.grup-kosong { text-align: center; color: var(--tinta-2); font-size: 0.9rem; padding: 10px 12px; }
+
+@media (max-width: 1000px) {
+  .peringatan { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .kolom-grup { position: static; }
+  .ponsel { max-height: 560px; }
+}
+@media (max-width: 620px) {
+  .dua-bahasa { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,87 @@
+/* simulasi.css */
+
+.simulasi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 44px 56px;
+  align-items: start;
+}
+.dasar { grid-column: 1 / -1; }
+
+.kolom-kendali { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+.kolom-data { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; min-width: 0; }
+
+/* ---------- Pilihan skenario ---------- */
+.skenario-daftar { border: 0; padding: 0; margin: 0; }
+.skenario-daftar legend { font-family: var(--tampil); font-stretch: 75%; font-weight: 800; font-size: 1.3rem; padding: 0; margin-bottom: 8px; }
+#daftar-skenario { display: grid; border-top: 2px solid var(--tinta); }
+.skenario {
+  display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start;
+  padding: 14px 8px 14px 4px; border-bottom: 1px solid var(--garis); cursor: pointer;
+}
+.skenario:hover { background: rgba(207, 226, 244, 0.45); }
+.skenario input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--tinta); }
+.skenario strong { display: block; font-size: 1.05rem; }
+.skenario small { display: block; color: var(--tinta-2); font-size: 0.92rem; line-height: 1.45; max-width: 58ch; margin-top: 2px; }
+.skenario:has(input:checked) { background: var(--air-muda); }
+.skenario:has(input:focus-visible) { outline: 3px solid var(--air); outline-offset: -3px; }
+
+/* ---------- Kontrol ---------- */
+.transport { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kecepatan { display: flex; margin-left: auto; }
+.kecepatan .tombol { border-radius: 0; margin-left: -1.5px; min-width: 52px; }
+.kecepatan .tombol:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.kecepatan .tombol:last-child { border-radius: 0 4px 4px 0; }
+.kecepatan .tombol[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+.garis-judul { display: block; font-weight: 600; margin-bottom: 8px; }
+.garis-judul b { font-family: var(--tampil); font-stretch: 75%; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.garis-judul span { font-weight: 400; color: var(--tinta-2); }
+.garis-bungkus { position: relative; padding-bottom: 54px; }
+#garis { width: 100%; height: 32px; accent-color: var(--tinta); margin: 0; cursor: pointer; }
+.penanda-ambang { position: absolute; left: 0; right: 0; top: 34px; height: 44px; }
+.tanda {
+  position: absolute; transform: translateX(-50%); text-align: center;
+  font-size: 0.82rem; font-weight: 700; white-space: nowrap; line-height: 1.2; padding-top: 12px;
+}
+.tanda i {
+  position: absolute; left: 50%; top: 0; width: 3px; height: 10px; transform: translateX(-50%);
+  background: var(--lv);
+}
+.tanda small { display: block; font-weight: 500; color: var(--tinta-2); font-size: 0.8rem; }
+
+/* ---------- Alur ---------- */
+.alur { list-style: none; margin: 0; padding: 0; counter-reset: langkah; }
+.alur li {
+  counter-increment: langkah; position: relative;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  padding: 11px 0 11px 0; border-bottom: 1px solid var(--garis);
+}
+.alur li::before {
+  content: counter(langkah); font-family: var(--tampil); font-stretch: 75%; font-weight: 800; font-size: 1.5rem;
+  color: var(--tinta-2);
+}
+.alur li b { font-weight: 600; }
+.alur li span { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.alur li.aktif::before { color: var(--air); }
+
+/* ---------- MQTT ---------- */
+.mqtt {
+  list-style: none; margin: 0 0 12px; padding: 14px 16px; background: var(--tinta); color: #dbe7f5;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.82rem; line-height: 1.7;
+  overflow-x: auto; min-height: 9.5em;
+}
+.mqtt li { white-space: nowrap; }
+.mqtt .topik { color: #8fc1f3; }
+.mqtt .kosong { color: #9fb3cc; font-family: var(--teks); }
+
+/* ---------- Dasar ---------- */
+.dasar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+.dasar-grid h3 { margin-bottom: 8px; }
+.dasar-grid ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 60ch; }
+
+@media (max-width: 1000px) {
+  .simulasi { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .dasar-grid { grid-template-columns: minmax(0, 1fr); }
+  .kecepatan { margin-left: 0; }
+}

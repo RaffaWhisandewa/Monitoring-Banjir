@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | Pemantau Banjir Desa Sukamaju</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inti.css">
+  <link rel="stylesheet" href="beranda.css">
+</head>
+<body data-halaman="beranda">
+  <header id="kepala" class="kepala"></header>
+
+  <main class="halaman beranda">
+    <section class="duga-grup" aria-label="Papan duga muka air">
+      <figure class="duga" id="duga-gang">
+        <figcaption>Saluran gang</figcaption>
+        <svg viewBox="0 0 190 450" role="img" aria-label="Papan duga saluran gang"></svg>
+        <p class="duga-nilai"><span id="v-gang">0</span><small>cm</small></p>
+        <p class="duga-ket" id="k-gang">Tinggi air di gang</p>
+      </figure>
+      <figure class="duga" id="duga-sungai">
+        <figcaption>Sungai</figcaption>
+        <svg viewBox="0 0 190 450" role="img" aria-label="Papan duga muka air sungai"></svg>
+        <p class="duga-nilai"><span id="v-sungai">0</span><small>cm</small></p>
+        <p class="duga-ket" id="k-sungai">Di bawah puncak tanggul</p>
+      </figure>
+    </section>
+
+    <section class="kanan">
+      <div class="status-utama" id="status-utama" data-level="aman">
+        <h1 id="s-kata">Aman</h1>
+        <p id="s-isi" aria-live="polite"></p>
+        <p class="status-jam">Data sensor pukul <b id="s-jam">19:30</b> (jam simulasi)</p>
+      </div>
+
+      <div class="verifikasi" id="verifikasi"></div>
+
+      <div class="grafik-kotak">
+        <div class="tab" role="tablist" aria-label="Pilih grafik">
+          <button type="button" role="tab" aria-selected="true" data-seri="gang">Saluran gang</button>
+          <button type="button" role="tab" aria-selected="false" data-seri="sungai">Sungai</button>
+        </div>
+        <svg id="grafik" class="grafik"></svg>
+      </div>
+    </section>
+
+    <section class="peta-kotak bagian" aria-labelledby="h-peta">
+      <h2 id="h-peta">Peta skematik gang dan tanggul</h2>
+      <svg id="peta" viewBox="0 0 900 440" role="img" aria-label="Peta skematik: gang dengan rumah di kedua sisi, saluran samping, tanggul, dan sungai di sebelah kanan"></svg>
+      <ul class="legenda">
+        <li><span class="kotak kotak-air"></span>Biru di gang adalah genangan; makin pekat, makin tinggi.</li>
+        <li><span class="kotak kotak-sungai"></span>Tepi sungai bergeser ke arah tanggul saat air naik.</li>
+        <li><span class="bulat"></span>Titik sensor berwarna sesuai status bacaannya.</li>
+      </ul>
+      <p class="catatan">Sketsa ini hanya skema. Sketsa berukuran dari Teknik Sipil dapat menggantikannya, dan titik sensor mengikuti denah itu.</p>
+    </section>
+
+    <section class="bacaan bagian" aria-labelledby="h-bacaan">
+      <h2 id="h-bacaan">Bacaan sensor terakhir</h2>
+      <div class="tabel-bungkus"><table class="tabel">
+        <thead><tr><th>Perangkat</th><th>Dipasang di</th><th>Bacaan</th><th>Status</th><th>Diterima</th></tr></thead>
+        <tbody id="tb-sensor"></tbody>
+      </table></div>
+      <p class="catatan">Setiap perangkat mengirim satu bacaan per menit simulasi lewat MQTT. Di sistem nyata, ESP32 dengan sensor ultrasonik mengukur jarak ke permukaan air.</p>
+    </section>
+  </main>
+
+  <footer id="kaki" class="kaki"></footer>
+
+  <script src="inti.js"></script>
+  <script src="beranda.js"></script>
+</body>
+</html>

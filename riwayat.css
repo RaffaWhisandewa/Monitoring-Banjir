@@ -1,0 +1,37 @@
+/* riwayat.css */
+
+.riwayat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.judul-blok { display: grid; gap: 0; }
+
+/* ---------- Ringkasan angka ---------- */
+.angka-ringkas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--garis); }
+.angka-ringkas > div { padding: 16px 20px 16px 0; display: grid; gap: 2px; align-content: start; }
+.angka-ringkas > div + div { padding-left: 20px; border-left: 1px solid var(--garis); }
+.angka-ringkas dt { color: var(--tinta-2); font-size: 0.95rem; order: 2; }
+.angka-ringkas dd { margin: 0; order: 1; font-family: var(--tampil); font-stretch: 62%; font-weight: 800; font-size: 3.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.angka-ringkas dd small { font-size: 1.2rem; font-weight: 600; color: var(--tinta-2); margin-left: 4px; font-stretch: 75%; }
+
+/* ---------- Alat ---------- */
+.alat { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.saring { display: flex; gap: 6px; flex-wrap: wrap; }
+.saring button {
+  font: inherit; font-weight: 600; cursor: pointer; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  background: var(--putih); color: var(--tinta); border: 1.5px solid var(--garis-tebal);
+}
+.saring button:hover { border-color: var(--tinta); }
+.saring button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.alat-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Tabel ---------- */
+.jenis-chip { display: inline-block; border: 1.5px solid var(--tinta); border-radius: 3px; padding: 1px 8px; font-weight: 600; font-size: 0.88rem; background: var(--putih); }
+.tabel .jenis { white-space: nowrap; }
+.kosong-log { padding: 22px 0 4px; color: var(--tinta-2); max-width: 60ch; }
+.kosong-log a { font-weight: 600; }
+.ket-ya { font-weight: 700; color: var(--aman); }
+.ket-belum { font-weight: 700; color: var(--tinta-2); }
+
+@media (max-width: 760px) {
+  .angka-ringkas { grid-template-columns: 1fr 1fr; }
+  .angka-ringkas > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .angka-ringkas > div:nth-child(n+3) { border-top: 1px solid var(--garis); }
+}
