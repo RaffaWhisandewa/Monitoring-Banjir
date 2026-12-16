@@ -16,8 +16,8 @@
   const MULAI_MENIT = 19 * 60 + 30; // jam simulasi dimulai pukul 19.30
   const PUNCAK = 300;               // cm, tinggi puncak tanggul (asumsi)
   const PIN_DEMO = '1234';
-  const WA_NOMOR = '6281393383396';   // format internasional untuk wa.me
-  const WA_TAMPIL = '0813 9338 3396';
+  const WA_NOMOR = '6285335242667';   // format internasional untuk wa.me
+  const WA_TAMPIL = '0853 3524 2667';
   const NAMA_ADMIN = 'Admin desa (demo)';
 
   const LEVEL = [
