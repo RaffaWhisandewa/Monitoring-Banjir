@@ -195,6 +195,8 @@
     if (d) B.salin(d.teksId + '\n\n' + d.teksEn);
   });
 
+  document.getElementById('wa-admin').href = B.linkWa();
+
   tampilkan();
   gambarGrup(true);
 

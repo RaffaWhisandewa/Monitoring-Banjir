@@ -16,6 +16,8 @@
   const MULAI_MENIT = 19 * 60 + 30; // jam simulasi dimulai pukul 19.30
   const PUNCAK = 300;               // cm, tinggi puncak tanggul (asumsi)
   const PIN_DEMO = '1234';
+  const WA_NOMOR = '6281393383396';   // format internasional untuk wa.me
+  const WA_TAMPIL = '0813 9338 3396';
   const NAMA_ADMIN = 'Admin desa (demo)';
 
   const LEVEL = [
@@ -429,10 +431,17 @@
     });
   }
 
+  function linkWa() {
+    return 'https://wa.me/' + WA_NOMOR + '?text=' +
+      encodeURIComponent('Halo admin Desa Sukamaju, saya ingin bertanya atau melaporkan kondisi air.');
+  }
+
   function bangunKaki() {
     const f = document.getElementById('kaki');
     if (!f) return;
-    f.innerHTML = '<p>Prototipe simulasi untuk presentasi Kelompok 6, mata kuliah Kontribusi Pemuda Islam di Masyarakat. Desa Sukamaju adalah nama rekaan. Seluruh angka adalah data contoh dan tidak ada sensor yang terhubung.</p>';
+    f.innerHTML = '<p>Prototipe simulasi untuk presentasi Kelompok 6, mata kuliah Kontribusi Pemuda Islam di Masyarakat. Desa Sukamaju adalah nama rekaan. Seluruh angka adalah data contoh dan tidak ada sensor yang terhubung.</p>' +
+      '<p class="kaki-wa">Ada pertanyaan atau laporan kondisi air? ' +
+      '<a class="tombol tombol-kecil" href="' + linkWa() + '" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp, ' + WA_TAMPIL + '</a></p>';
   }
 
   function perbaruiKepala(r) {
@@ -502,6 +511,6 @@
     ambangWaktu: ambangWaktu, jamDari: jamDari, ringkasan: ringkasan,
     pesan: pesan, buatDraf: buatDraf, daftarDraf: daftarDraf, kirimDraf: kirimDraf, tolakDraf: tolakDraf, labelDraf: labelDraf,
     daftarLog: daftarLog, hapusRiwayat: hapusRiwayat, admin: admin,
-    gambarGrafik: gambarGrafik, esc: esc, toast: toast, salin: salin, onTik: onTik, tik: tik
+    gambarGrafik: gambarGrafik, linkWa: linkWa, WA_TAMPIL: WA_TAMPIL, esc: esc, toast: toast, salin: salin, onTik: onTik, tik: tik
   };
 })(window);

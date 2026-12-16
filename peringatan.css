@@ -52,6 +52,7 @@
 .gelembung.hoaks { background: #f3f3f3; border: 1px dashed var(--garis-tebal); box-shadow: none; }
 .gelembung.hoaks .pengirim { color: var(--tinta-2); }
 .gelembung.hoaks .ciri { font-size: 0.82rem; color: var(--awas); font-weight: 600; }
+.kontak-admin { display: grid; gap: 10px; justify-items: start; color: var(--tinta-2); max-width: 44ch; }
 .grup-kosong { text-align: center; color: var(--tinta-2); font-size: 0.9rem; padding: 10px 12px; }
 
 @media (max-width: 1000px) {
